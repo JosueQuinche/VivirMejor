@@ -1,0 +1,34 @@
+# Configuración de Supabase CLI para desarrollo local y despliegue de funciones.
+project_id = "vivir-mejor"
+
+[api]
+schemas = ["public"]
+
+[db]
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/**", "https://*.vercel.app/**"]
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+[auth.external.google]
+enabled = true
+client_id = "env(SUPABASE_AUTH_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_GOOGLE_SECRET)"
+skip_nonce_check = false
+
+# pg_cron la llama con un secreto propio, no con un JWT de usuario.
+[functions.send-reminders]
+verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = true

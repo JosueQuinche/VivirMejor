@@ -1,0 +1,19 @@
+node_modules
+dist
+dev-dist
+*.local
+.env
+.env.*
+!.env.example
+# Solo valores públicos (URL y clave anon de Supabase); scripts/check-env.mjs bloquea claves secretas.
+!.env.production
+.DS_Store
+.vercel
+supabase/.temp
+supabase/.branches
+coverage
+vivir-mejor.zip
+dist-preview
+
+# Capturas de pruebas locales
+shots/
